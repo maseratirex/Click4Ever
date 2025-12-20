@@ -5,9 +5,12 @@ import com.github.kwhat.jnativehook.NativeHookException;
 import model.AutoClickerConfiguration;
 import model.MainModel;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.IOException;
+import java.net.URL;
 
 public class MainView {
     private static final MainView instance = new MainView();
@@ -25,6 +28,27 @@ public class MainView {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setLayout(new BorderLayout());
         window.setSize(300, 450);
+
+        try {
+            // "getClass().getResource" looks inside the JAR at the root of "resources"
+            URL iconURL = getClass().getResource("/app_icon.png");
+
+            if (iconURL != null) {
+                Image icon = ImageIO.read(iconURL);
+
+                // 1. Set the icon for the Window title bar and Taskbar (Windows/Linux)
+                window.setIconImage(icon);
+
+                // 2. Set the icon for the Dock (macOS specific check)
+                if (Taskbar.isTaskbarSupported()) {
+                    Taskbar.getTaskbar().setIconImage(icon);
+                }
+            } else {
+                System.err.println("Warning: Icon file '/app_icon.png' not found in resources.");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         //Display tab pane and tabs
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT); //Allows you to scroll through AutoClicker tabs

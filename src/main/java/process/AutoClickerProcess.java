@@ -1,7 +1,6 @@
 package process;
 
 import com.github.kwhat.jnativehook.GlobalScreen;
-import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
 import com.github.kwhat.jnativehook.mouse.NativeMouseListener;
 import listeners.HoldKeyListener;
@@ -9,28 +8,21 @@ import listeners.HoldMouseListener;
 import listeners.ToggleKeyListener;
 import listeners.ToggleMouseListener;
 import model.AutoClickerConfiguration;
-import model.MainModel;
 import view.MainView;
 
 import java.awt.*;
 import java.awt.event.InputEvent;
-import java.awt.event.KeyEvent;
 import java.util.EventListener;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AutoClickerProcess {
     private EventListener eventListener;
-    private MainView mainView = MainView.getInstance();
-    private MainModel mainModel = MainModel.getInstance();
-    private AutoClickerConfiguration configuration;
+    private final MainView mainView = MainView.getInstance();
+    private final AutoClickerConfiguration configuration;
     private boolean running = false;
-    private boolean userViewing = false;
     private Runnable runner;
 
     public AutoClickerProcess(AutoClickerConfiguration configuration) {
-        /**
-         * TODO Fix the Runners' speed issue on Mac
-         */
         this.configuration = configuration;
         updateInput();
         updateOutput();
@@ -56,14 +48,6 @@ public class AutoClickerProcess {
             stop();
         } else {
             start();
-        }
-    }
-    public void toggleViewing() {
-        if(userViewing) {
-            userViewing = false;
-        } else {
-            userViewing = true;
-            stop();
         }
     }
     public void kill() {

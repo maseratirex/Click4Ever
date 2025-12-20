@@ -1,11 +1,8 @@
 package model;
 
-import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
-
 import java.awt.event.KeyEvent;
 import java.io.*;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Set;
 
 public class MainModel {
@@ -50,11 +47,7 @@ public class MainModel {
         configurations.put(autoClickerName, configuration);
     }
     public void deleteConfiguration(String autoClickerName) {
-        AutoClickerConfiguration configuration = configurations.remove(autoClickerName);
-    }
-    public void updateConfiguration(String autoClickerName, AutoClickerConfiguration configuration) {
-        AutoClickerConfiguration oldConfiguration = configurations.get(autoClickerName);
-        configurations.put(autoClickerName, configuration);
+        configurations.remove(autoClickerName);
     }
     public AutoClickerConfiguration getConfiguration(String autoClickerName) {
         return configurations.get(autoClickerName);
