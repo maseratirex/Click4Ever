@@ -24,7 +24,7 @@ public class FastClicker {
         // Look up the native symbols in the CoreGraphics framework
         // Note: On macOS, we might need to load the specific framework if defaultLookup fails, 
         // but often these are available globally. If not, use SymbolLookup.libraryLookup().
-        SymbolLookup cg = SymbolLookup.libraryLookup("CoreGraphics.framework/CoreGraphics", Arena.global());
+        SymbolLookup cg = SymbolLookup.libraryLookup("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", Arena.global());
 
         CGEventCreateMouseEvent = LINKER.downcallHandle(
                 cg.find("CGEventCreateMouseEvent").get(),
@@ -66,8 +66,8 @@ public class FastClicker {
             // Pass NULL (MemorySegment.NULL) to CGEventCreate to get current state
             MemorySegment currentEvent = (MemorySegment) CGEventCreate.invoke(MemorySegment.NULL);
 
-            // CGEventGetLocation returns the struct by value, so FFM handles it as a MemorySegment
-            MemorySegment locStruct = (MemorySegment) CGEventGetLocation.invoke(currentEvent);
+            // CGEventGetLocation returns the struct by value - FFM requires a SegmentAllocator as first arg
+            MemorySegment locStruct = (MemorySegment) CGEventGetLocation.invoke(arena, currentEvent);
             double x = locStruct.get(JAVA_DOUBLE, 0); // Offset 0 for x
             double y = locStruct.get(JAVA_DOUBLE, 8); // Offset 8 for y (double is 8 bytes)
 

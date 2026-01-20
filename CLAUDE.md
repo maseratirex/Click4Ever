@@ -13,10 +13,12 @@ mvn clean install      # Build and install to local Maven repository
 ## Running the Application
 
 ```bash
-java -cp target/classes FastClicker
+java --enable-native-access=ALL-UNNAMED -cp target/classes FastClicker
 ```
 
 Requires Java 25+ and macOS (uses CoreGraphics framework).
+
+Note: `--enable-native-access=ALL-UNNAMED` is required for FFM native calls.
 
 ## Architecture
 
